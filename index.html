@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jatin Chauhan · Data Analyst Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0619;
+      color: #f0f0ff;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* vibrant animated gradient background elements */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-glow span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.45;
+      animation: floatGlow 16s infinite alternate ease-in-out;
+    }
+
+    .bg-glow span:nth-child(1) {
+      width: 55vw;
+      height: 55vw;
+      background: #7b2ff7;
+      top: -20vh;
+      left: -10vw;
+      animation-duration: 18s;
+    }
+
+    .bg-glow span:nth-child(2) {
+      width: 50vw;
+      height: 50vw;
+      background: #00c6ff;
+      bottom: -10vh;
+      right: -10vw;
+      animation-duration: 22s;
+      animation-delay: 2s;
+      opacity: 0.35;
+    }
+
+    .bg-glow span:nth-child(3) {
+      width: 40vw;
+      height: 40vw;
+      background: #ff3c8c;
+      top: 30vh;
+      left: 40vw;
+      animation-duration: 20s;
+      animation-delay: 4s;
+      opacity: 0.25;
+    }
+
+    .bg-glow span:nth-child(4) {
+      width: 30vw;
+      height: 30vw;
+      background: #ff8a00;
+      bottom: 30vh;
+      left: 10vw;
+      animation-duration: 24s;
+      animation-delay: 1s;
+      opacity: 0.3;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5%, 8%) scale(1.15); }
+    }
+
+    /* glassmorphism base */
+    .glass {
+      background: rgba(20, 15, 40, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(200, 180, 255, 0.2);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(160, 120, 255, 0.1) inset;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* header / hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff8a00, #ff3c8c);
+      color: #0b0619;
+      width: fit-content;
+      box-shadow: 0 6px 20px rgba(255, 60, 140, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 4.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 40%, #6dd5ed 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 20px rgba(120, 80, 255, 0.4));
+    }
+
+    .subhead {
+      font-size: 1.25rem;
+      color: #cfc6ff;
+      max-width: 680px;
+      border-left: 4px solid #ff3c8c;
+      padding-left: 1.2rem;
+      font-weight: 400;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.8rem;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .contact-links a {
+      color: #cbb9ff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      border-bottom: 1px dashed rgba(203, 185, 255, 0.3);
+      padding-bottom: 2px;
+    }
+
+    .contact-links a:hover {
+      color: #ffb86b;
+      border-bottom-color: #ffb86b;
+      text-shadow: 0 0 8px rgba(255, 160, 80, 0.6);
+    }
+
+    /* section styling */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: #ffffff;
+      text-shadow: 0 0 20px rgba(160, 120, 255, 0.5);
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, #ff3c8c, #ff8a00);
+      width: 8px;
+      height: 32px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    /* skill badges */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .skill-badge {
+      padding: 0.7rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      background: rgba(30, 20, 60, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(200, 160, 255, 0.4);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 20px rgba(140, 80, 255, 0.2);
+      color: #f0e6ff;
+      transition: transform 0.2s, box-shadow 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .skill-badge:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px -5px #7b2ff7, 0 0 20px #00c6ff;
+      border-color: #a07cff;
+    }
+
+    .skill-badge i {
+      font-style: normal;
+      font-size: 1.2rem;
+    }
+
+    /* project cards grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .project-card {
+      background: rgba(20, 15, 40, 0.5);
+      backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 1.8rem 1.6rem;
+      border: 1px solid rgba(180, 150, 255, 0.25);
+      box-shadow: 0 25px 35px -15px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(200, 160, 255, 0.1) inset;
+      transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent, #ff3c8c), var(--accent2, #00c6ff));
+      border-radius: 4px 4px 0 0;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: rgba(255, 140, 200, 0.6);
+      box-shadow: 0 30px 45px -10px var(--accent, #7b2ff7), 0 0 30px -5px var(--accent2, #00c6ff);
+    }
+
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .project-card p {
+      color: #cfc6ff;
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ddd0ff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      align-self: flex-start;
+      backdrop-filter: blur(4px);
+    }
+
+    /* unique accent colors per card */
+    .card-1 { --accent: #ff3c8c; --accent2: #7b2ff7; }
+    .card-2 { --accent: #00c6ff; --accent2: #ff8a00; }
+    .card-3 { --accent: #ff8a00; --accent2: #ff3c8c; }
+    .card-4 { --accent: #a855f7; --accent2: #22d3ee; }
+    .card-5 { --accent: #f97316; --accent2: #ec4899; }
+
+    /* education & training rows */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .info-card {
+      background: rgba(20, 15, 40, 0.4);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 1.8rem;
+      border: 1px solid rgba(140, 110, 255, 0.25);
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .info-card:hover {
+      border-color: #7b2ff7;
+      box-shadow: 0 20px 35px -10px #7b2ff7;
+    }
+
+    .info-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      background: linear-gradient(135deg, #e0c3fc, #6dd5ed);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .info-card p, .info-card li {
+      color: #cfc6ff;
+      font-size: 1rem;
+    }
+
+    .info-card ul {
+      list-style: none;
+      margin-top: 0.6rem;
+    }
+
+    .info-card li {
+      padding-left: 1.4rem;
+      position: relative;
+      margin-bottom: 0.4rem;
+    }
+
+    .info-card li::before {
+      content: '▹';
+      position: absolute;
+      left: 0;
+      color: #ff8a00;
+      font-weight: bold;
+    }
+
+    /* career objective glass card */
+    .objective-card {
+      background: linear-gradient(135deg, rgba(123, 47, 247, 0.2), rgba(0, 198, 255, 0.15));
+      backdrop-filter: blur(16px);
+      border-radius: 32px;
+      padding: 2rem 2.2rem;
+      border: 1px solid rgba(200, 180, 255, 0.4);
+      box-shadow: 0 30px 40px -20px #000, 0 0 50px -10px #7b2ff7;
+      color: #f0eaff;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    .objective-card::after {
+      content: '✦';
+      position: absolute;
+      bottom: 1rem;
+      right: 2rem;
+      font-size: 4rem;
+      opacity: 0.15;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    /* footer / tiny note */
+    .footer-note {
+      text-align: center;
+      color: #9a8bc0;
+      font-size: 0.85rem;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(160, 130, 255, 0.2);
+      padding-top: 2rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* responsive */
+    @media (max-width: 680px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .container {
+        padding: 1.5rem 1rem 3rem;
+      }
+      .subhead {
+        font-size: 1.1rem;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .objective-card {
+        padding: 1.6rem;
+        font-size: 1rem;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+    }
+
+    /* subtle animated underline for contact */
+    .contact-links a {
+      position: relative;
+    }
+
+    /* smooth appear */
+    .hero, section {
+      animation: fadeUp 0.8s ease-out both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section:nth-child(2) { animation-delay: 0.1s; }
+    section:nth-child(3) { animation-delay: 0.2s; }
+    section:nth-child(4) { animation-delay: 0.3s; }
+    section:nth-child(5) { animation-delay: 0.4s; }
+
+    /* glowing text for accent */
+    .glow-text {
+      text-shadow: 0 0 12px #a07cff;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <div class="badge">✦ Data Analyst · 2026</div>
+      <h1>Jatin Chauhan</h1>
+      <div class="subhead">
+        Entry-level Data Analyst with a passion for turning raw data into beautiful, actionable insights.
+        Python · SQL · Power BI · Pandas · Dashboards.
+      </div>
+      <div class="contact-links">
+        <a href="mailto:jatinchauhan0628@gmail.com">✉ jatinchauhan0628@gmail.com</a>
+        <a href="tel:7303402548">📞 +91 7303402548</a>
+        <a href="https://linkedin.com/in/jatin-chauhan-69b730371" target="_blank">🔗 linkedin.com/in/jatin-chauhan-69b730371</a>
+        <span>📍 Delhi, India</span>
+      </div>
+    </div>
+
+    <!-- Technical Skills -->
+    <section>
+      <h2 class="section-title"><span></span> Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-badge"><i>🐍</i> Python</div>
+        <div class="skill-badge"><i>🐼</i> Pandas</div>
+        <div class="skill-badge"><i>🗄️</i> SQL</div>
+        <div class="skill-badge"><i>📊</i> Power BI</div>
+        <div class="skill-badge"><i>📑</i> Microsoft Excel</div>
+        <div class="skill-badge"><i>📈</i> Dashboard Development</div>
+        <div class="skill-badge"><i>🤖</i> AI Tools</div>
+        <div class="skill-badge"><i>🌐</i> Basic Web Development</div>
+        <div class="skill-badge"><i>🧩</i> Data Analysis</div>
+        <div class="skill-badge"><i>🗂️</i> Data Organization</div>
+        <div class="skill-badge"><i>🎨</i> Data Visualization</div>
+        <div class="skill-badge"><i>⚡</i> Problem Solving</div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section>
+      <h2 class="section-title"><span></span> Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card card-1">
+          <h3>📋 Attendance Dashboard</h3>
+          <p>Developed an attendance management dashboard to organize and display attendance records with clean visual summaries and real‑time tracking.</p>
+          <span class="project-tag">Dashboard · Excel / Power BI</span>
+        </div>
+        <div class="project-card card-2">
+          <h3>🌐 Personal Portfolio</h3>
+          <p>Created a responsive portfolio website to present personal projects, technical skills and work samples — with modern glassmorphism and vibrant gradients.</p>
+          <span class="project-tag">Web · Design</span>
+        </div>
+        <div class="project-card card-3">
+          <h3>⛅ Weather Portal</h3>
+          <p>Built a web-based portal that presents weather-related information through an interactive and user-friendly interface.</p>
+          <span class="project-tag">Web App · UI</span>
+        </div>
+        <div class="project-card card-4">
+          <h3>🤖 AI Chatbot</h3>
+          <p>Created a basic AI chatbot project using AI tools and web application development concepts — exploring conversational interfaces.</p>
+          <span class="project-tag">AI · Web</span>
+        </div>
+        <div class="project-card card-5">
+          <h3>🎮 2D Game</h3>
+          <p>Developed a browser-based 2D game, applying programming logic and interactive application concepts with engaging visuals.</p>
+          <span class="project-tag">Game · JavaScript</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Training -->
+    <section>
+      <h2 class="section-title"><span></span> Education & Training</h2>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>🎓 Bachelor of Arts (B.A.)</h3>
+          <p>Graduate · 2026</p>
+          <p style="margin-top: 0.6rem; color: #b8a9e6;">Completed Bachelor of Arts with a focus on analytical and communication skills.</p>
+        </div>
+        <div class="info-card">
+          <h3>📘 Data Analyst Course</h3>
+          <p>Currently pursuing</p>
+          <ul>
+            <li>Python & Pandas</li>
+            <li>Advanced Excel</li>
+            <li>SQL for data analysis</li>
+            <li>Power BI & visualization</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Career Objective -->
+    <section>
+      <h2 class="section-title"><span></span> Career Objective</h2>
+      <div class="objective-card">
+        Seeking an entry-level Data Analyst / Data Analyst Trainee opportunity to contribute through data preparation, analysis, reporting and visualization while continuing to develop practical skills. 
+        <span style="display: block; margin-top: 1rem; font-weight: 500; color: #ffbc7a;">— Ready to bring analytical thinking and a creative edge to your team.</span>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Jatin Chauhan · Data Analyst Portfolio · Built with passion
+    </div>
+  </div>
+</body>
+</html>
